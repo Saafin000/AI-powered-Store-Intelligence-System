@@ -1,0 +1,254 @@
+{
+  "_comment": "Zone definitions for each store. Zone polygons are defined in pixel coordinates matching 1080p (1920x1080) camera frames. Each polygon is a list of [x, y] points forming a closed shape. Camera-to-zone mapping tells the pipeline which zones a given camera can observe.",
+
+  "stores": [
+    {
+      "store_id": "ST1076",
+      "store_code": "store_1076",
+      "store_name": "Purplle Store Mumbai 1076",
+      "layout_image": "Store 1 - layout.png",
+      "frame_width": 1920,
+      "frame_height": 1080,
+      "open_hours": {
+        "open": "10:00",
+        "close": "22:00",
+        "timezone": "Asia/Kolkata"
+      },
+      "zones": [
+        {
+          "zone_id": "PURPLLE_MUM_1076_Z_ENTRY",
+          "zone_name": "Entry / Exit Threshold",
+          "zone_type": "ENTRY",
+          "is_revenue_zone": false,
+          "camera_ids": ["CAM3"],
+          "polygon": [
+            [0, 900], [1920, 900], [1920, 1080], [0, 1080]
+          ],
+          "description": "Entry and exit crossing zone at store entrance. Direction determined by centroid movement vector."
+        },
+        {
+          "zone_id": "PURPLLE_MUM_1076_Z01",
+          "zone_name": "Left Shelf",
+          "zone_type": "SHELF",
+          "is_revenue_zone": true,
+          "sku_zone": "SKINCARE",
+          "camera_ids": ["CAM1", "CAM2"],
+          "polygon": [
+            [50, 100], [600, 100], [600, 550], [50, 550]
+          ],
+          "description": "Left-side shelf area — skincare product category."
+        },
+        {
+          "zone_id": "PURPLLE_MUM_1076_Z02",
+          "zone_name": "Center Display",
+          "zone_type": "DISPLAY",
+          "is_revenue_zone": true,
+          "sku_zone": "FEATURED",
+          "camera_ids": ["CAM1", "CAM2"],
+          "polygon": [
+            [650, 200], [1270, 200], [1270, 750], [650, 750]
+          ],
+          "description": "Central display island — featured and promotional products."
+        },
+        {
+          "zone_id": "PURPLLE_MUM_1076_Z03",
+          "zone_name": "Lipstick Aisle",
+          "zone_type": "SHELF",
+          "is_revenue_zone": true,
+          "sku_zone": "LIP_COLOUR",
+          "camera_ids": ["CAM2"],
+          "polygon": [
+            [1320, 100], [1870, 100], [1870, 550], [1320, 550]
+          ],
+          "description": "Right-side aisle — lip colour and makeup category."
+        },
+        {
+          "zone_id": "PURPLLE_MUM_1076_Z04",
+          "zone_name": "Skincare Wall",
+          "zone_type": "SHELF",
+          "is_revenue_zone": true,
+          "sku_zone": "MOISTURISER",
+          "camera_ids": ["CAM1"],
+          "polygon": [
+            [50, 580], [600, 580], [600, 900], [50, 900]
+          ],
+          "description": "Back wall shelves — moisturisers and serums."
+        },
+        {
+          "zone_id": "PURPLLE_MUM_1076_Z05",
+          "zone_name": "Hair Care Section",
+          "zone_type": "SHELF",
+          "is_revenue_zone": true,
+          "sku_zone": "HAIR_CARE",
+          "camera_ids": ["CAM2"],
+          "polygon": [
+            [1320, 580], [1870, 580], [1870, 900], [1320, 900]
+          ],
+          "description": "Right rear section — hair care products."
+        },
+        {
+          "zone_id": "PURPLLE_MUM_1076_Z_BILLING_01",
+          "zone_name": "Billing Counter Queue",
+          "zone_type": "BILLING",
+          "is_revenue_zone": true,
+          "camera_ids": ["CAM5"],
+          "polygon": [
+            [400, 300], [1500, 300], [1500, 900], [400, 900]
+          ],
+          "description": "Billing counter and queue waiting area. Queue depth tracked here."
+        }
+      ],
+      "camera_zone_map": {
+        "CAM1": [
+          "PURPLLE_MUM_1076_Z01",
+          "PURPLLE_MUM_1076_Z02",
+          "PURPLLE_MUM_1076_Z04"
+        ],
+        "CAM2": [
+          "PURPLLE_MUM_1076_Z01",
+          "PURPLLE_MUM_1076_Z02",
+          "PURPLLE_MUM_1076_Z03",
+          "PURPLLE_MUM_1076_Z05"
+        ],
+        "CAM3": [
+          "PURPLLE_MUM_1076_Z_ENTRY"
+        ],
+        "CAM5": [
+          "PURPLLE_MUM_1076_Z_BILLING_01"
+        ]
+      },
+      "overlap_zones": {
+        "description": "CAM1 and CAM2 share partial coverage of Z01 and Z02. Cross-camera deduplication required for these zones.",
+        "overlapping_pairs": [
+          {
+            "zone_id": "PURPLLE_MUM_1076_Z01",
+            "cameras": ["CAM1", "CAM2"],
+            "dedup_window_seconds": 3
+          },
+          {
+            "zone_id": "PURPLLE_MUM_1076_Z02",
+            "cameras": ["CAM1", "CAM2"],
+            "dedup_window_seconds": 3
+          }
+        ]
+      }
+    },
+    {
+      "store_id": "ST1008",
+      "store_code": "store_1008",
+      "store_name": "Purplle Store 2",
+      "layout_image": "store 2 - layout.png",
+      "frame_width": 1920,
+      "frame_height": 1080,
+      "open_hours": {
+        "open": "10:00",
+        "close": "22:00",
+        "timezone": "Asia/Kolkata"
+      },
+      "zones": [
+        {
+          "zone_id": "ST1008_Z_ENTRY_01",
+          "zone_name": "Main Entry Threshold",
+          "zone_type": "ENTRY",
+          "is_revenue_zone": false,
+          "camera_ids": ["CAM_ENTRY_01"],
+          "polygon": [
+            [0, 880], [1920, 880], [1920, 1080], [0, 1080]
+          ],
+          "description": "Primary entry/exit crossing zone."
+        },
+        {
+          "zone_id": "ST1008_Z_ENTRY_02",
+          "zone_name": "Secondary Entry Threshold",
+          "zone_type": "ENTRY",
+          "is_revenue_zone": false,
+          "camera_ids": ["CAM_ENTRY_02"],
+          "polygon": [
+            [0, 880], [1920, 880], [1920, 1080], [0, 1080]
+          ],
+          "description": "Secondary entry/exit crossing zone — wide angle view."
+        },
+        {
+          "zone_id": "ST1008_Z01",
+          "zone_name": "Front Display Area",
+          "zone_type": "DISPLAY",
+          "is_revenue_zone": true,
+          "sku_zone": "FEATURED",
+          "camera_ids": ["CAM_ZONE_01"],
+          "polygon": [
+            [100, 100], [900, 100], [900, 500], [100, 500]
+          ],
+          "description": "Front-of-store display — promotional and new arrivals."
+        },
+        {
+          "zone_id": "ST1008_Z02",
+          "zone_name": "Skincare Shelf",
+          "zone_type": "SHELF",
+          "is_revenue_zone": true,
+          "sku_zone": "SKINCARE",
+          "camera_ids": ["CAM_ZONE_01"],
+          "polygon": [
+            [950, 100], [1820, 100], [1820, 500], [950, 500]
+          ],
+          "description": "Skincare product shelves."
+        },
+        {
+          "zone_id": "ST1008_Z03",
+          "zone_name": "Makeup Aisle",
+          "zone_type": "SHELF",
+          "is_revenue_zone": true,
+          "sku_zone": "MAKEUP",
+          "camera_ids": ["CAM_ZONE_01"],
+          "polygon": [
+            [100, 540], [900, 540], [900, 900], [100, 900]
+          ],
+          "description": "Makeup and colour cosmetics aisle."
+        },
+        {
+          "zone_id": "ST1008_Z04",
+          "zone_name": "Hair and Body",
+          "zone_type": "SHELF",
+          "is_revenue_zone": true,
+          "sku_zone": "HAIR_BODY",
+          "camera_ids": ["CAM_ZONE_01"],
+          "polygon": [
+            [950, 540], [1820, 540], [1820, 900], [950, 900]
+          ],
+          "description": "Hair care and body care product section."
+        },
+        {
+          "zone_id": "ST1008_Z_BILLING_01",
+          "zone_name": "Billing Counter Queue",
+          "zone_type": "BILLING",
+          "is_revenue_zone": true,
+          "camera_ids": ["CAM_BILLING_01"],
+          "polygon": [
+            [350, 250], [1570, 250], [1570, 880], [350, 880]
+          ],
+          "description": "Billing counter and queue area."
+        }
+      ],
+      "camera_zone_map": {
+        "CAM_ENTRY_01": ["ST1008_Z_ENTRY_01"],
+        "CAM_ENTRY_02": ["ST1008_Z_ENTRY_02"],
+        "CAM_ZONE_01": [
+          "ST1008_Z01",
+          "ST1008_Z02",
+          "ST1008_Z03",
+          "ST1008_Z04"
+        ],
+        "CAM_BILLING_01": ["ST1008_Z_BILLING_01"]
+      },
+      "overlap_zones": {
+        "description": "CAM_ENTRY_01 and CAM_ENTRY_02 both cover the entry area. Cross-camera deduplication required.",
+        "overlapping_pairs": [
+          {
+            "zone_id": "ST1008_Z_ENTRY_01",
+            "cameras": ["CAM_ENTRY_01", "CAM_ENTRY_02"],
+            "dedup_window_seconds": 3
+          }
+        ]
+      }
+    }
+  ]
+}

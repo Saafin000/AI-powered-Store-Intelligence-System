@@ -1,0 +1,40 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./sample_data:/app/sample_data
+      - ./config:/app/config
+    environment:
+      - DATABASE_PATH=/app/data/store_intelligence.db
+      - STORE_LAYOUT_PATH=/app/sample_data/store_layout.json
+      - STORES_CONFIG_PATH=/app/config/stores.json
+      - THRESHOLDS_CONFIG_PATH=/app/config/thresholds.json
+      - POS_DATA_PATH=/app/sample_data/pos_transactions.csv
+      - LOG_LEVEL=INFO
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    ports:
+      - "8501:8501"
+    environment:
+      - API_BASE_URL=http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped

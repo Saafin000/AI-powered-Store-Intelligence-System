@@ -1,0 +1,50 @@
+{
+  "_comment": "Anomaly detection thresholds. These values override the Settings defaults at runtime.",
+
+  "queue_spike": {
+    "warn_threshold": 5,
+    "critical_threshold": 10,
+    "description": "Number of people simultaneously in billing queue that triggers alert",
+    "suggested_action_warn": "Monitor billing queue — consider opening second counter",
+    "suggested_action_critical": "Open additional billing counter immediately"
+  },
+
+  "conversion_drop": {
+    "drop_factor": 0.80,
+    "rolling_days": 7,
+    "min_sessions_required": 10,
+    "description": "Trigger WARN if today conversion rate < (7-day rolling avg * drop_factor)",
+    "suggested_action": "Review floor staff deployment and zone engagement. Check if promotions are active."
+  },
+
+  "dead_zone": {
+    "no_visit_minutes": 30,
+    "description": "Trigger INFO anomaly if a zone receives no ZONE_ENTER events for this many minutes",
+    "suggested_action": "Check camera feed for zone. Consider changing display or product placement."
+  },
+
+  "stale_feed": {
+    "warn_minutes": 10,
+    "critical_minutes": 30,
+    "description": "Trigger WARN/CRITICAL if no events received from a store for this many minutes",
+    "suggested_action_warn": "Check pipeline process status and camera connectivity",
+    "suggested_action_critical": "Escalate to on-call engineer. Pipeline may have crashed or camera is offline."
+  },
+
+  "heatmap": {
+    "low_confidence_session_threshold": 20,
+    "description": "Mark heatmap data_confidence as LOW if fewer than this many sessions contributed"
+  },
+
+  "pos_correlation": {
+    "window_minutes": 5,
+    "description": "A visitor in the billing zone within this many minutes before a POS transaction counts as converted"
+  },
+
+  "reid": {
+    "similarity_threshold": 0.65,
+    "trajectory_buffer_frames": 30,
+    "max_gap_seconds": 300,
+    "description": "Re-ID: cosine similarity threshold for matching a re-entering visitor to a prior session. max_gap_seconds limits how far back to search."
+  }
+}

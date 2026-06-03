@@ -1,0 +1,3 @@
+# This directory holds runtime-generated files.
+# store_intelligence.db and events_output.jsonl are created at runtime.
+# Neither is committed to the repository.

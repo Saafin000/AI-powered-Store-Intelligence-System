@@ -1,0 +1,74 @@
+{
+  "stores": [
+    {
+      "store_id": "ST1076",
+      "store_code": "store_1076",
+      "store_name": "Purplle Store Mumbai 1076",
+      "city": "Mumbai",
+      "timezone": "Asia/Kolkata",
+      "open_time": "10:00",
+      "close_time": "22:00",
+      "cameras": [
+        {
+          "camera_id": "CAM1",
+          "camera_label": "CAM 1 - zone",
+          "role": "ZONE",
+          "description": "Main floor zone coverage — left side"
+        },
+        {
+          "camera_id": "CAM2",
+          "camera_label": "CAM 2 - zone",
+          "role": "ZONE",
+          "description": "Main floor zone coverage — right side"
+        },
+        {
+          "camera_id": "CAM3",
+          "camera_label": "CAM 3 - entry",
+          "role": "ENTRY",
+          "description": "Entry/exit threshold camera"
+        },
+        {
+          "camera_id": "CAM5",
+          "camera_label": "CAM 5 - billing",
+          "role": "BILLING",
+          "description": "Billing counter and queue area"
+        }
+      ]
+    },
+    {
+      "store_id": "ST1008",
+      "store_code": "store_1008",
+      "store_name": "Purplle Store Store 2",
+      "city": "Unknown",
+      "timezone": "Asia/Kolkata",
+      "open_time": "10:00",
+      "close_time": "22:00",
+      "cameras": [
+        {
+          "camera_id": "CAM_ENTRY_01",
+          "camera_label": "entry 1",
+          "role": "ENTRY",
+          "description": "Primary entry/exit threshold camera"
+        },
+        {
+          "camera_id": "CAM_ENTRY_02",
+          "camera_label": "entry 2",
+          "role": "ENTRY",
+          "description": "Secondary entry camera (wide angle)"
+        },
+        {
+          "camera_id": "CAM_ZONE_01",
+          "camera_label": "zone",
+          "role": "ZONE",
+          "description": "Main floor zone coverage"
+        },
+        {
+          "camera_id": "CAM_BILLING_01",
+          "camera_label": "billing_area",
+          "role": "BILLING",
+          "description": "Billing counter and queue area"
+        }
+      ]
+    }
+  ]
+}
